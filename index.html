@@ -1,165 +1,267 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Blog Tech - Dilemas Digitais</title>
+    <title>Dilemas Digitais - Interativo</title>
     <style>
-        header {
-            background-color: #680514;
-            color: white;
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 30px auto;
-            padding: 20px;
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --accent-hover: #1f6feb;
+            --border-color: #30363d;
+            --success-color: #238636;
+            --danger-color: #da3633;
         }
 
         body {
-            background-color: yellow; /* Correção: Removidas as aspas duplas de dentro do valor */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
         }
 
-        main {
-            background-color: #681A16;
-            color: #000000;
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: #f0f6fc;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8b949e;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .dilemma-title {
+            color: #f0f6fc;
+            margin-top: 0;
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
-            margin-bottom: 30px;
-            flex-direction: column;
-            gap: 20px;
-            padding: 20px 0;
+            gap: 10px;
         }
 
-        img {
-            width: 80px;
-            height: 80px;
+        .dilemma-desc {
+            margin-bottom: 20px;
+            color: #c9d1d9;
         }
 
-        div p {
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-option-a {
+            background-color: #21262d;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-option-a:hover {
+            background-color: #30363d;
+        }
+
+        .btn-option-b {
+            background-color: #21262d;
+            color: #ff7b72;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-option-b:hover {
+            background-color: #30363d;
+        }
+
+        .result-box {
+            display: none;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #21262d;
+            border-left: 4px solid var(--accent-color);
+            margin-top: 15px;
+        }
+
+        .result-title {
             font-weight: bold;
+            color: #f0f6fc;
+            margin-bottom: 5px;
         }
 
-        .artigo-autor {
-            font-weight: bold;
-        }
-
-        .imagem {
-            width: 200px;
-            height: 200px;
-        }
-
-        article {
+        .stats {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #8b949e;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            width: 90%;
+        }
+
+        .progress-bar-bg {
+            background-color: #30363d;
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background-color: var(--accent-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease-out;
         }
 
         footer {
-            background-color: #680514;
-            color: white;
             text-align: center;
-            padding: 20px;
+            margin-top: 40px;
+            color: #8b949e;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
         }
     </style>
 </head>
-
 <body>
+
+<div class="container">
     <header>
-        <h1>Meu blog tech</h1>
-        <p>Vou compartilhar conhecimentos sobre tecnologia e programação</p>
-        <button>❤️ <span>0</span></button>
-        <button>👍 <span>0</span></button>
+        <h1>Dilemas Digitais</h1>
+        <p class="subtitle">Explore as fronteiras éticas da tecnologia e tome suas decisões.</p>
     </header>
 
-    <!-- Correção: Apenas uma tag <main> englobando todos os posts para melhor semântica -->
-    <main>
-        <!-- Post 1 -->
-        <article>
-            <div>
-                <img src="images-removebg-preview.png" alt="ShionHaru">
-                <h2>O Dilema da Desconexão</h2>
-                <p class="artigo-autor">Por: Larissa</p>
-                <p>Até que ponto as redes sociais controlam nossa rotina? Discutimos o impacto psicológico das notificações constantes.</p>
-                <button>❤️ <span>0</span></button>
-                <button>👎 <span>0</span></button>
-            </div>
-            <div>
-                <img src="images (2).jpeg" class="imagem" alt="Ilustração sobre redes sociais">
-            </div>
-        </article>
+    <!-- Dilema 1 -->
+    <div class="card" id="dilema1">
+        <h2 class="dilemma-title">🤖 1. Carros Autônomos e a Escolha Inevitável</h2>
+        <p class="dilemma-desc">Um carro autônomo perde os freios. Ele deve desviar e colidir contra um muro (correndo o risco de sacrificar o passageiro) ou continuar em frente e atingir um grupo de pedestres?</p>
+        <div class="btn-group">
+            <button class="btn-option-a" onclick="escolher(1, 'A', 42)">Proteger o passageiro</button>
+            <button class="btn-option-b" onclick="escolher(1, 'B', 58)">Minimizar o total de vítimas (pedestres)</button>
+        </div>
+        <div class="result-box" id="resultado1">
+            <div class="result-title">Impacto Ético:</div>
+            <p id="texto-resultado1"></p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="barra1"></div></div>
+            <div class="stats"><span id="stats1"></span><span>Escolha global média</span></div>
+        </div>
+    </div>
 
-        <!-- Post 2 -->
-        <article>
-            <div>
-                <img src="images__1_-removebg-preview.png" alt="Haru">
-                <h2>Privacidade ou Praticidade?</h2>
-                <p class="artigo-autor">Por: Larissa</p>
-                <p>Aceitar todos os cookies virou um hábito automático. Entenda o valor real dos seus dados pessoais na web.</p>
-                <button>❤️ <span>0</span></button>
-                <button>👎 <span>0</span></button>
-            </div>
-            <div>
-                <img src="images (1).jpeg" class="imagem" alt="Ilustração sobre privacidade">
-            </div>
-        </article>
+    <!-- Dilema 2 -->
+    <div class="card" id="dilema2">
+        <h2 class="dilemma-title">👁️ 2. Privacidade vs. Segurança Nacional</h2>
+        <p class="dilemma-desc">O governo exige que uma empresa de tecnologia crie uma "porta dos fundos" (backdoor) em seu sistema de criptografia para rastrear criminosos. Isso elimina a privacidade de todos os usuários comuns.</p>
+        <div class="btn-group">
+            <button class="btn-option-a" onclick="escolher(2, 'A', 67)">Negar o acesso para proteger a privacidade global</button>
+            <button class="btn-option-b" onclick="escolher(2, 'B', 33)">Ceder o acesso para priorizar a segurança pública</button>
+        </div>
+        <div class="result-box" id="resultado2">
+            <div class="result-title">Impacto Ético:</div>
+            <p id="texto-resultado2"></p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="barra2"></div></div>
+            <div class="stats"><span id="stats2"></span><span>Escolha global média</span></div>
+        </div>
+    </div>
 
-        <!-- Post 3 -->
-        <article>
-            <div>
-                <img src="1-removebg-preview.png" alt="Shion">
-                <h2>A Era da Inteligência Artificial</h2>
-                <p class="artigo-autor">Por: Larissa</p>
-                <p>As IAs estão automatizando profissões em ritmo acelerado. Como equilibrar a inovação sem perder o fator humano?</p>
-                <button>❤️ <span>0</span></button>
-                <button>👎 <span>0</span></button>
-            </div>
-            <div>
-                <img src="Shion.png" class="imagem" alt="Ilustração sobre IA">
-            </div>
-        </article>
-
-        <!-- Post 4 -->
-        <article>
-            <div>
-                <img src="imagem-blog.png" alt="livro com símbolos de tecnologia">
-                <h2>Câmaras de Eco Algorítmicas</h2>
-                <p class="artigo-autor">Por: Larissa</p>
-                <p>Consumimos apenas o que o algoritmo quer que vejamos. Saiba como furar a bolha digital e buscar visões diferentes.</p>
-                <button>❤️ <span>0</span></button>
-                <button>👎 <span>0</span></button>
-            </div>
-            <div>
-                <img src="imagem-blog.png" alt="livro com símbolos de tecnologia" class="imagem">
-            </div>
-        </article>
-    </main>
+    <!-- Dilema 3 -->
+    <div class="card" id="dilema3">
+        <h2 class="dilemma-title">🧠 3. Automação e Desemprego em Massa</h2>
+        <p class="dilemma-desc">Sua empresa desenvolveu uma IA capaz de fazer o trabalho de 70% da equipe de atendimento em segundos, triplicando os lucros mas deixando centenas de famílias sem renda imediata. O que fazer?</p>
+        <div class="btn-group">
+            <button class="btn-option-a" onclick="escolher(3, 'A', 51)">Implementar a IA imediatamente para manter a competitividade</button>
+            <button class="btn-option-b" onclick="escolher(3, 'B', 49)">Barrar ou desacelerar a IA para proteger os empregos</button>
+        </div>
+        <div class="result-box" id="resultado3">
+            <div class="result-title">Impacto Ético:</div>
+            <p id="texto-resultado3"></p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="barra3"></div></div>
+            <div class="stats"><span id="stats3"></span><span>Escolha global média</span></div>
+        </div>
+    </div>
 
     <footer>
-        <p>© 2026 Meu Blog Tech | Desenvolvido por Larissa</p>
+        <p>Projeto open-source para discussão de ética tecnológica. Hospedado no GitHub Pages.</p>
     </footer>
+</div>
 
-    <script>
-        const botoes = document.querySelectorAll("button");
-        botoes.forEach(function (botao) {
-            let curtiu = false;
-            botao.addEventListener("click", botaoClicado);
-            function botaoClicado() {
-                console.log("fui clicado");
-                let texto = botao.querySelector("span");
-                if (curtiu === false) {
-                    texto.textContent++;
-                    curtiu = true;
-                } else {
-                    texto.textContent--;
-                    curtiu = false;
-                }
-            }
-        });
-    </script>
+<script>
+    const feedbacks = {
+        1: {
+            A: "Você priorizou a responsabilidade contratual do fabricante com o cliente. (42% votaram como você)",
+            B: "Você seguiu uma linha utilitarista: salvar o maior número de vidas possível. (58% votaram como você)"
+        },
+        2: {
+            A: "Privacidade absoluta defendida. Evita precedentes autoritários de vigilância em massa. (67% votaram como você)",
+            B: "Segurança coletiva priorizada. Abre brechas para que o Estado vigie dados em prol da ordem. (33% votaram como você)"
+        },
+        3: {
+            A: "Foco no progresso técnico e econômico. Acelera a inovação, ignorando o custo social imediato. (51% votaram como você)",
+            B: "Foco na responsabilidade social. Prioriza o bem-estar humano sobre o lucro corporativo. (49% votaram como você)"
+        }
+    };
+
+    function escolher(id, opcao, porcentagemDestaOpcao) {
+        // Mostrar caixa de resultado
+        const resultBox = document.getElementById('resultado' + id);
+        const textResult = document.getElementById('texto-resultado' + id);
+        const progressBar = document.getElementById('barra' + id);
+        const statsText = document.getElementById('stats' + id);
+
+        textResult.innerText = feedbacks[id][opcao];
+        statsText.innerText = "Sua escolha foi alinhada com " + porcentagemDestaOpcao + "% dos usuários.";
+        
+        resultBox.style.display = "block";
+        
+        // Forçar animação da barra
+        setTimeout(() => {
+            progressBar.style.width = porcentagemDestaOpcao + "%";
+        }, 50);
+
+        // Desativar botões após escolha
+        const botoes = document.querySelectorAll('#dilema' + id + ' button');
+        botoes.forEach(btn => btn.disabled = true);
+    }
+</script>
+
 </body>
-
 </html>
